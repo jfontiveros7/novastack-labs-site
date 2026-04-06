@@ -4,55 +4,138 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Novastack Labs</title>
-  <style>
-    body {
-      margin: 0;
-      font-family: Arial, sans-serif;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      min-height: 100vh;
-      background: radial-gradient(circle at top, #1a2a6c, #0f1e3a);
-      color: #fff;
-      text-align: center;
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            night: '#0f172a',
+            sky: '#0ea5e9',
+            mint: '#22c55e'
+          },
+          boxShadow: {
+            glow: '0 25px 80px rgba(14, 165, 233, 0.18)'
+          },
+          keyframes: {
+            fade: {
+              '0%': { opacity: '0', transform: 'translateY(18px)' },
+              '100%': { opacity: '1', transform: 'translateY(0)' }
+            },
+            float: {
+              '0%, 100%': { transform: 'translateY(0)' },
+              '50%': { transform: 'translateY(-12px)' }
+            }
+          },
+          animation: {
+            fade: 'fade 0.9s ease-out both',
+            float: 'float 4s ease-in-out infinite'
+          }
+        }
+      }
     }
-    .container {
-      max-width: 720px;
-      padding: 2rem;
-      border: 1px solid rgba(255,255,255,0.2);
-      border-radius: 18px;
-      background: rgba(0, 0, 0, 0.3);
-      box-shadow: 0 20px 50px rgba(0,0,0,0.25);
-    }
-    h1 {
-      margin-bottom: 0.5rem;
-      font-size: clamp(2.5rem, 5vw, 4rem);
-    }
-    p {
-      margin: 0.75rem 0 1.5rem;
-      line-height: 1.75;
-      color: #d7e3ff;
-    }
-    a {
-      display: inline-block;
-      padding: 0.85rem 1.4rem;
-      border-radius: 999px;
-      background: #3b82f6;
-      color: #fff;
-      text-decoration: none;
-      transition: transform 0.2s ease, background 0.2s ease;
-    }
-    a:hover {
-      transform: translateY(-2px);
-      background: #2563eb;
-    }
-  </style>
+  </script>
 </head>
-<body>
-  <div class="container">
-    <h1>Novastack Labs</h1>
-    <p>Welcome to your new starter site. This is the homepage for Novastack Labs, ready for your content and next steps.</p>
-    <a href="#">Get started</a>
+<body class="min-h-screen bg-gradient-to-br from-night via-slate-900 to-slate-800 text-slate-100">
+  <div class="mx-auto max-w-7xl px-6 py-12 lg:px-8">
+    <header class="relative overflow-hidden rounded-3xl border border-white/10 bg-slate-950/60 p-8 shadow-glow backdrop-blur-xl">
+      <div class="absolute inset-x-0 top-0 h-32 bg-gradient-to-br from-sky-500/30 via-transparent to-transparent blur-3xl"></div>
+      <div class="relative grid gap-10 lg:grid-cols-[1.2fr_0.8fr] lg:items-center">
+        <div class="space-y-6 animate-fade">
+          <span class="inline-flex items-center rounded-full bg-sky-500/10 px-4 py-1 text-sm font-semibold text-sky-300 ring-1 ring-sky-500/20">Launch your next product</span>
+          <h1 class="text-4xl font-semibold leading-tight tracking-tight text-white sm:text-5xl">Build fast, modern experiences for the web with Novastack Labs.</h1>
+          <p class="max-w-xl text-slate-300 sm:text-lg">A fresh starter landing page with a clean hero, pricing plans, and subtle Tailwind-powered animations to help your product stand out.</p>
+          <div class="flex flex-col gap-3 sm:flex-row">
+            <a href="#pricing" class="inline-flex items-center justify-center rounded-full bg-sky-500 px-6 py-3 text-base font-semibold text-white shadow-lg shadow-sky-500/20 transition hover:bg-sky-400">View pricing</a>
+            <a href="#" class="inline-flex items-center justify-center rounded-full border border-slate-700 bg-slate-900/90 px-6 py-3 text-base font-semibold text-slate-100 transition hover:border-slate-500">Talk to sales</a>
+          </div>
+        </div>
+        <div class="relative isolate overflow-hidden rounded-[2rem] border border-slate-700/40 bg-slate-950/80 p-8 shadow-[0_20px_80px_rgba(14,165,233,0.12)]">
+          <div class="absolute -right-10 top-10 h-24 w-24 rounded-full bg-sky-500/20 blur-2xl"></div>
+          <div class="absolute -left-10 bottom-10 h-24 w-24 rounded-full bg-mint-400/20 blur-2xl"></div>
+          <div class="space-y-6 animate-fade">
+            <div class="rounded-3xl border border-slate-700/60 bg-slate-900/90 p-6 shadow-xl shadow-slate-900/30">
+              <div class="flex items-start gap-4">
+                <div class="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-sky-500/20 text-sky-200">01</div>
+                <div>
+                  <p class="text-sm uppercase tracking-[0.24em] text-sky-300">Innovation in motion</p>
+                  <p class="mt-2 text-base leading-7 text-slate-200">Design systems, prototypes, and developer tooling crafted to ship quickly.</p>
+                </div>
+              </div>
+            </div>
+            <div class="rounded-3xl border border-slate-700/60 bg-slate-900/90 p-6 shadow-xl shadow-slate-900/30">
+              <div class="flex items-start gap-4">
+                <div class="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-mint-400/20 text-mint-300">02</div>
+                <div>
+                  <p class="text-sm uppercase tracking-[0.24em] text-mint-300">Scale with confidence</p>
+                  <p class="mt-2 text-base leading-7 text-slate-200">Optimized workflows, reliable hosting patterns, and polished launch-ready UI.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <section id="pricing" class="mt-16 space-y-8">
+      <div class="space-y-4 text-center">
+        <p class="text-sm uppercase tracking-[0.3em] text-sky-300">Pricing</p>
+        <h2 class="text-3xl font-semibold text-white sm:text-4xl">Flexible plans for every stage of your project.</h2>
+        <p class="mx-auto max-w-2xl text-base leading-7 text-slate-300">From early experimentation to production growth, choose a plan that fits your team and timeline.</p>
+      </div>
+      <div class="grid gap-6 lg:grid-cols-3">
+        <article class="group overflow-hidden rounded-[2rem] border border-slate-700/50 bg-slate-950/80 p-8 shadow-glow transition duration-500 hover:-translate-y-1 hover:bg-slate-900/95">
+          <div class="mb-6 flex items-center justify-between">
+            <div>
+              <h3 class="text-xl font-semibold text-white">Starter</h3>
+              <p class="text-sm text-slate-400">Great for prototypes and first launches.</p>
+            </div>
+            <span class="inline-flex rounded-full bg-sky-500/10 px-3 py-1 text-sm font-semibold text-sky-300">Most popular</span>
+          </div>
+          <div class="mt-8 space-y-4">
+            <p class="text-5xl font-semibold text-white">$29<span class="text-xl font-medium text-slate-400">/mo</span></p>
+            <ul class="space-y-3 text-slate-300">
+              <li>Unlimited pages</li>
+              <li>Basic analytics</li>
+              <li>Community support</li>
+            </ul>
+          </div>
+          <a href="#" class="mt-8 inline-flex w-full items-center justify-center rounded-full bg-sky-500 px-5 py-3 text-sm font-semibold text-white transition hover:bg-sky-400">Choose Starter</a>
+        </article>
+
+        <article class="overflow-hidden rounded-[2rem] border border-slate-700/50 bg-slate-950/80 p-8 shadow-glow transition duration-500 hover:-translate-y-1 hover:bg-slate-900/95">
+          <div class="mb-6">
+            <h3 class="text-xl font-semibold text-white">Growth</h3>
+            <p class="text-sm text-slate-400">For teams that need stronger performance and support.</p>
+          </div>
+          <div class="mt-8 space-y-4">
+            <p class="text-5xl font-semibold text-white">$79<span class="text-xl font-medium text-slate-400">/mo</span></p>
+            <ul class="space-y-3 text-slate-300">
+              <li>Speed optimization</li>
+              <li>Advanced analytics</li>
+              <li>Priority support</li>
+            </ul>
+          </div>
+          <a href="#" class="mt-8 inline-flex w-full items-center justify-center rounded-full border border-slate-700 bg-slate-900/90 px-5 py-3 text-sm font-semibold text-white transition hover:border-slate-500">Pick Growth</a>
+        </article>
+
+        <article class="overflow-hidden rounded-[2rem] border border-slate-700/50 bg-slate-950/80 p-8 shadow-glow transition duration-500 hover:-translate-y-1 hover:bg-slate-900/95">
+          <div class="mb-6">
+            <h3 class="text-xl font-semibold text-white">Enterprise</h3>
+            <p class="text-sm text-slate-400">Custom solutions for larger organizations.</p>
+          </div>
+          <div class="mt-8 space-y-4">
+            <p class="text-5xl font-semibold text-white">$149<span class="text-xl font-medium text-slate-400">/mo</span></p>
+            <ul class="space-y-3 text-slate-300">
+              <li>Dedicated account team</li>
+              <li>Custom integrations</li>
+              <li>24/7 onboarding support</li>
+            </ul>
+          </div>
+          <a href="#" class="mt-8 inline-flex w-full items-center justify-center rounded-full bg-mint-400 px-5 py-3 text-sm font-semibold text-slate-950 transition hover:bg-mint-300">Contact Sales</a>
+        </article>
+      </div>
+    </section>
   </div>
 </body>
 </html>
